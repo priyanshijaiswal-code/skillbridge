@@ -1,6 +1,9 @@
 # SkillBridge
 
-SkillBridge is a resume-to-job-description competency gap analyzer. It extracts text from a PDF resume, compares it with a target role using Groq Llama 3.3 70B, and returns evidence-based skill matches, gaps, weak areas, and a transparent match score.
+**Live App:** https://skillbridge-production-25469108.up.railway.app  
+**API Docs (Swagger):** https://skillbridge-production-25469108.up.railway.app/docs
+
+SkillBridge is a resume-to-job-description competency gap analyzer. It extracts text from a PDF resume, compares it with a target role using Groq LLMs, and returns evidence-based skill matches, gaps, weak areas, and a transparent match score.
 
 The project is designed to avoid simple keyword stuffing: skills need concrete work or project evidence before they are classified as strong matches.
 
@@ -134,14 +137,19 @@ python scripts/generate_test_pdfs.py
 
 The `training/` utilities can sanitize an allowed Kaggle dataset, generate a review queue, and evaluate prompt behavior against held-out records. They evaluate the Groq-hosted model; they do not fine-tune it.
 
-## Deploy to production (Render / Docker)
+## Deploy to production (Railway / Render / Docker)
 
-SkillBridge includes a multi-stage [Dockerfile](Dockerfile) that builds the React frontend and serves both the API and SPA from FastAPI, plus a [render.yaml](render.yaml) Blueprint:
+SkillBridge is deployed on **Railway** using the multi-stage [Dockerfile](Dockerfile) (which builds the React frontend and serves both the API and SPA from FastAPI) and managed PostgreSQL, and also includes a [render.yaml](render.yaml) Blueprint:
+
+- **Live production URL:** https://skillbridge-production-25469108.up.railway.app
+- **Health check:** `GET /health`
+- **Container startup:** runs `alembic upgrade head` and launches `uvicorn app.main:app`
+
+To deploy your own instance:
 
 1. Push this repository to GitHub.
-2. In Render, choose **New + -> Blueprint** and select the repo (or run `docker build -t skillbridge .` on Railway / Fly.io / any Docker host).
-3. Set `GROQ_API_KEY` (and `FRONTEND_URL` to your deployed `https://...` URL if not using the default Blueprint value).
-4. On startup, the container runs `alembic upgrade head` and launches `uvicorn app.main:app` with health checks at `/health`.
+2. Deploy via **Railway** (connect the GitHub repo + add a PostgreSQL service, setting `DATABASE_URL=${{Postgres.DATABASE_URL}}`, `GROQ_API_KEY`, `JWT_SECRET_KEY`, `SESSION_COOKIE_SECURE=true`, `FRONTEND_URL`, and `CORS_ORIGINS`), or in **Render** choose **New + -> Blueprint** with [render.yaml](render.yaml).
+3. Set `GROQ_API_KEY` (and `FRONTEND_URL` / `CORS_ORIGINS` to your deployed `https://...` URL).
 
 ## Data handling
 
