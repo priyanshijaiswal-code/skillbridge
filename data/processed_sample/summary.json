@@ -1,0 +1,18 @@
+{
+  "accepted": 1000,
+  "skipped": 0,
+  "splits": {
+    "test": 100,
+    "train": 803,
+    "validation": 97
+  },
+  "excluded_columns": [
+    "address",
+    "company_urls",
+    "extra_curricular_organization_links",
+    "extra_curricular_organization_names",
+    "locations",
+    "online_links",
+    "professional_company_names"
+  ]
+}

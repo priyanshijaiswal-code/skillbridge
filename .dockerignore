@@ -1,0 +1,11 @@
+.git
+.env
+.pytest_cache
+__pycache__
+frontend/node_modules
+frontend/dist
+frontend/.env
+test_pdfs/resume_data.csv
+data/processed
+data/evaluations
+data/review_queue

@@ -1,0 +1,80 @@
+{
+  "_instructions": [
+    "This is the blank canonical review template for a single SkillBridge analysis.",
+    "To pre-fill it for a specific analysis run:",
+    "  python scripts/generate_review_template.py --analysis-id <UUID>",
+    "  python scripts/generate_review_template.py --latest",
+    "Completed templates are saved to data/evaluations/<analysis_id>.json.",
+    "",
+    "Rating scale: 1 = poor / clearly wrong, 5 = excellent / fully correct.",
+    "Set usable_for_training to false if the AI output has errors severe enough to",
+    "make it unsuitable as a fine-tuning example."
+  ],
+
+  "schema_version": "1.0",
+  "analysis_id": "",
+  "reviewer": "",
+  "reviewed_at": "",
+  "resume_filename": "",
+  "job_description_snippet": "",
+  "ai_created_at": "",
+
+  "score_assessment": {
+    "ai_score": null,
+    "ai_score_breakdown": {
+      "required_skills_points": null,
+      "preferred_skills_points": null,
+      "experience_depth_points": null
+    },
+    "human_score": null,
+    "verdict": "correct | too_high | too_low",
+    "delta_points": null,
+    "notes": ""
+  },
+
+  "matched_skills_review": {
+    "_help": "false_positives = AI said matched but skill is not clearly demonstrated; missed_true_positives = AI missed a clearly demonstrated skill.",
+    "ai_matched": [],
+    "false_positives": [],
+    "missed_true_positives": [],
+    "precision_rating": null,
+    "notes": ""
+  },
+
+  "missing_skills_review": {
+    "_help": "false_negatives = AI flagged missing but skill IS present in resume; irrelevant_entries = JD does not actually require this skill.",
+    "ai_missing": [],
+    "false_negatives": [],
+    "irrelevant_entries": [],
+    "recall_rating": null,
+    "notes": ""
+  },
+
+  "weak_skills_review": {
+    "_help": "incorrectly_classified = should be matched or missing instead; missed_weak_skills = skill has weak evidence that AI did not flag.",
+    "ai_weak": [],
+    "incorrectly_classified": [],
+    "missed_weak_skills": [],
+    "reasoning_quality": null,
+    "notes": ""
+  },
+
+  "suggestions_review": {
+    "_help": "Rate whether each suggestion is actionable (can a real person act on it?) and specific (names the exact gap, not generic advice).",
+    "ai_suggestions": [],
+    "actionability_rating": null,
+    "specificity_rating": null,
+    "notes": ""
+  },
+
+  "overall_quality": {
+    "rating": null,
+    "usable_for_training": true,
+    "labels": [],
+    "_label_examples": [
+      "overscored", "underscored", "hallucinated_skill", "missed_key_skill",
+      "weak_reasoning", "good_analysis", "score_arithmetic_error"
+    ],
+    "notes": ""
+  }
+}
